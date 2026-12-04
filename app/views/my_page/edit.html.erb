@@ -1,0 +1,30 @@
+<h1>プロフィール編集</h1>
+
+<%= form_with model: @user, url: my_page_path, method: :patch do |form| %>
+  <% if @user.errors.any? %>
+    <div>
+      <h2>入力エラーがあります</h2>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "名前" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :content, "自己紹介" %>
+    <%= form.text_area :content %>
+  </div>
+
+  <div>
+    <%= form.submit "更新する" %>
+  </div>
+<% end %>
+
+<%= link_to "マイページに戻る", my_page_path %>

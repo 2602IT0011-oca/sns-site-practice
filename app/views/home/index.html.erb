@@ -1,0 +1,11 @@
+<h1>SNS Siteへようこそ！</h1>
+
+<p>日常や考えを投稿して、みんなと共有しましょう。</p>
+
+<% if user_signed_in? %>
+  <%= link_to "投稿一覧を見る", posts_path %>
+  <%= link_to "マイページ", my_page_path %>
+<% else %>
+  <%= link_to "ログイン", new_user_session_path %>
+  <%= link_to "新規登録", new_user_registration_path %>
+<% end %>
